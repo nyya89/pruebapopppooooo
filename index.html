@@ -1,55 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>❤️ quieres ser mi tilina ❤️</title>
+    <title>❤️ ¿Quieres ser mi tilina? ❤️</title>
     <style>
+    :root {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background-color: crimson;
+    }
+
+    body {
+        margin: 0;
+    }
+
     .body {
         background-color: crimson;
         text-align: center;
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px 48px;
     }
 
     .body__title {
         color: white;
+        margin: 0;
     }
 
     .body__img {
-     width: 100%;
-     border-radius: 50%;
+        width: min(320px, 80vw);
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .body__buttons {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    button {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 999px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    #yes {
+        background-color: #ffd166;
+        color: #9d0208;
+    }
+
+    #no {
+        background-color: #343a40;
+        color: #fff;
+        position: absolute;
     }
     </style>
 </head>
 
-<body class="body"
-    <h1 class="body__title">❤️ quieres ser mi tilina ❤️</h1>
-    <img 
-    src="https://th.bing.com/th/id/R.732e7ae39df98625cc5b5646aa8ab2fb?rik=HTBvo%2bOVMt2xCQ&riu=http%3a%2f%2fstatic.sticker.ly%2fsticker_pack%2f1OzmnaU2rNLhyhkZpvaJQg%2f5LAD7V%2f14%2fa5876573-48a0-48a6-ac00-136f3effdbdf.png&ehk=tP5P8RsNocOOQSJaRY7vsY2A2Z68g75jSpBQf1CLI%2b8%3d&risl=&pid=ImgRaw&r=0" 
-    alt="yo" class="body__img"/>
-    <button id="yes">❤️ Si ❤️</button>
-    <button id="no">😢 no 😢</button>
+<body class="body">
+    <main>
+        <h1 class="body__title">❤️ ¿Quieres ser mi tilina? ❤️</h1>
+        <img
+            src="https://th.bing.com/th/id/R.732e7ae39df98625cc5b5646aa8ab2fb?rik=HTBvo%2bOVMt2xCQ&riu=http%3a%2f%2fstatic.sticker.ly%2f
+sticker_pack%2f1OzmnaU2rNLhyhkZpvaJQg%2f5LAD7V%2f14%2fa5876573-48a0-48a6-ac00-136f3effdbdf.png&ehk=tP5P8RsNocOOQSJaRY7vsY2A2Z68g
+75jSpBQf1CLI%2b8%3d&risl=&pid=ImgRaw&r=0"
+            alt="Ilustración tierna de un personaje con corazón"
+            class="body__img" />
+        <section class="body__buttons" aria-label="Opciones de respuesta">
+            <button id="yes">❤️ Sí ❤️</button>
+            <button id="no" aria-label="No">😢 No 😢</button>
+        </section>
+    </main>
 
     <script>
-    const vutonSi = document.getElementById('yes');
-    const vutonNo = document.getElementById('no');
+    const botonSi = document.getElementById('yes');
+    const botonNo = document.getElementById('no');
 
-    const somosnovios = () => {
-     alert('💕ahora somos novios💕');
-     alert('❤️ mandame mensaje UwU ❤️')
-     location.href = 'https://youtu.be/6q8jm0Lu7GU=1';
+    const somosNovios = () => {
+        alert('💕 Ahora somos novios 💕');
+        alert('❤️ Mándame mensaje UwU ❤️');
+        location.href = 'https://youtu.be/6q8jm0Lu7GU?si=1';
     };
 
-    const evitarquedigano = () => {
-     vutonNo.style.position = 'absulete';
-     vutonNo.style.top = (Math.random() * window.innerWidth) + 'px';
-     vutonNo.style.left = (Math.random() * window.innerWidth) + 'px';
+    const evitarQueDigaNo = () => {
+        const maxX = window.innerWidth - botonNo.offsetWidth;
+        const maxY = window.innerHeight - botonNo.offsetHeight;
+        const randomX = Math.max(0, Math.random() * maxX);
+        const randomY = Math.max(0, Math.random() * maxY);
+
+        botonNo.style.left = `${randomX}px`;
+        botonNo.style.top = `${randomY}px`;
     };
 
-    vutonSi.addEventListener('click', somosnovios);
-    vutonNo.addEventListener('mouseover', evitarquedigano);
- </script>
+    botonSi.addEventListener('click', somosNovios);
+    botonNo.addEventListener('mouseover', evitarQueDigaNo);
+    </script>
 </body>
 
 </html>
