@@ -1,119 +1,1148 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>❤️ ¿Quieres ser mi esposa? ❤️</title>
-    <style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navidad en Nuestro Universo - Para Pamela</title>
+  <style>
     :root {
-        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        background-color: crimson;
+      --bg-pine: #132a22;
+      --bg-pine-light: #1d3c31;
+      --paper-cream: #fbf7f0;
+      --paper-kraft: #d7bfa1;
+      --accent-cranberry: #9e2a2b;
+      --accent-gold: #d4a359;
+      --accent-ice: #dce8ec;
+      --ink-dark: #262220;
+      --ink-muted: #5c544e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-        margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-pine);
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(212, 163, 89, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(158, 42, 43, 0.12) 0%, transparent 40%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 16px;
+      position: relative;
     }
 
-    .body {
-        background-color: crimson;
-        text-align: center;
-        color: #fff;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        align-items: center;
-        justify-content: center;
-        padding: 24px 16px 48px;
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
     }
 
-    .body__title {
-        color: white;
-        margin: 0;
+    .snowflake {
+      position: absolute;
+      top: -15px;
+      color: rgba(255, 255, 255, 0.7);
+      user-select: none;
+      animation: fall linear infinite;
     }
 
-    .body__img {
-        width: min(320px, 80vw);
-        border-radius: 50%;
-        display: block;
-        margin: 0 auto;
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
     }
 
-    .body__buttons {
-        display: flex;
-        gap: 16px;
+    .presentation-wrapper {
+      width: 100%;
+      max-width: 1040px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .fairy-lights {
+      display: flex;
+      justify-content: space-around;
+      padding: 0 24px 12px;
+      position: relative;
+    }
+
+    .fairy-lights::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 2%;
+      right: 2%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      animation: glow 2s infinite alternate;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 6px;
+      height: 5px;
+      background: #333;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ef476f; box-shadow: 0 0 12px #ef476f; animation-delay: 0.5s; }
+    .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 0 12px #06d6a0; animation-delay: 1s; }
+    .bulb:nth-child(4n+4) { background: #fff3b0; box-shadow: 0 0 12px #fff3b0; animation-delay: 1.5s; }
+
+    @keyframes glow {
+      from { opacity: 0.65; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1.08); }
+    }
+
+    .mini-player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(24, 34, 30, 0.92);
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      border-radius: 999px;
+      padding: 6px 16px;
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: 0.85rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .mini-player-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .playing .eq-bar:nth-child(1) { animation: bounce 0.6s infinite alternate; }
+    .playing .eq-bar:nth-child(2) { animation: bounce 0.4s infinite alternate 0.2s; }
+    .playing .eq-bar:nth-child(3) { animation: bounce 0.7s infinite alternate 0.1s; }
+
+    @keyframes bounce {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    .slide-stage {
+      background-color: var(--paper-cream);
+      background-image: 
+        linear-gradient(rgba(212, 163, 89, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 163, 89, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border-radius: 18px;
+      border: 6px solid var(--accent-gold);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(215, 191, 161, 0.35);
+      min-height: 560px;
+      padding: 36px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .slide-stage::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 2px dashed rgba(158, 42, 43, 0.25);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .washi-tape {
+      position: absolute;
+      height: 26px;
+      width: 110px;
+      background: rgba(158, 42, 43, 0.78);
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 8px,
+        rgba(255, 255, 255, 0.22) 8px,
+        rgba(255, 255, 255, 0.22) 16px
+      );
+      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+      z-index: 5;
+    }
+
+    .washi-gold {
+      background: rgba(212, 163, 89, 0.82);
+      background-image: radial-gradient(rgba(255,255,255,0.45) 2px, transparent 2px);
+      background-size: 10px 10px;
+    }
+
+    .washi-pine {
+      background: rgba(29, 60, 49, 0.82);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(212, 163, 89, 0.25) 6px,
+        rgba(212, 163, 89, 0.25) 12px
+      );
+    }
+
+    .torn-paper {
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(38, 34, 32, 0.1);
+      border-left: 4px solid var(--accent-cranberry);
+      position: relative;
+    }
+
+    .kraft-card {
+      background: var(--paper-kraft);
+      background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 0);
+      background-size: 8px 8px;
+      padding: 22px;
+      border-radius: 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 14px 14px 36px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.16);
+      border-radius: 4px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:hover {
+      transform: scale(1.03) rotate(0deg) !important;
+    }
+
+    .polaroid-caption {
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: 1.45rem;
+      color: var(--ink-dark);
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .cutout-word {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cutout-letter {
+      display: inline-block;
+      padding: 4px 11px;
+      font-weight: 800;
+      font-size: 1.45rem;
+      box-shadow: 2px 3px 6px rgba(0,0,0,0.18);
+      text-transform: uppercase;
+    }
+
+    .cl-1 { background: var(--accent-cranberry); color: #fff; transform: rotate(-4deg); font-family: Georgia, serif; }
+    .cl-2 { background: var(--bg-pine-light); color: var(--accent-gold); transform: rotate(3deg); border-radius: 4px; }
+    .cl-3 { background: var(--accent-gold); color: var(--ink-dark); transform: rotate(-2deg); font-family: "Comic Sans MS", cursive; font-size: 1.55rem; }
+    .cl-4 { background: var(--accent-ice); color: var(--accent-cranberry); transform: rotate(4deg); border: 1px solid var(--accent-cranberry); }
+
+    .handwriting {
+      font-family: "Segoe Print", "Comic Sans MS", cursive, sans-serif;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: var(--ink-dark);
+    }
+
+    .title-cursive {
+      font-family: "Brush Script MT", "Segoe Script", Georgia, cursive;
+      font-size: 2.9rem;
+      font-weight: 700;
+      color: var(--accent-cranberry);
+      line-height: 1.1;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-pine);
+      color: var(--accent-gold);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .reason-note {
+      background: #fff;
+      padding: 18px 20px;
+      border-radius: 10px;
+      border-top: 6px solid var(--accent-gold);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.07);
+      position: relative;
+    }
+
+    .reason-note.pine-top { border-top-color: var(--bg-pine-light); }
+    .reason-note.red-top { border-top-color: var(--accent-cranberry); }
+
+    .reason-note h3 {
+      font-family: "Brush Script MT", Georgia, cursive;
+      font-size: 1.7rem;
+      color: var(--accent-cranberry);
+      margin-bottom: 6px;
+    }
+
+    .spotify-card {
+      background: #18221e;
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+      border: 1px solid rgba(212, 163, 89, 0.45);
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 14px 0 10px;
+    }
+
+    .ctrl-circle {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .ctrl-circle:hover {
+      background: rgba(212, 163, 89, 0.35);
+    }
+
+    .ctrl-play {
+      background: var(--accent-gold);
+      color: var(--bg-pine);
+      width: 46px;
+      height: 46px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .ctrl-play:hover {
+      background: #e5b76b;
+      transform: scale(1.06);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 4px;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-gold);
+      border-radius: 4px;
+      transition: width 0.15s linear;
+    }
+
+    .song-row {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .song-row:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .song-row.active-track {
+      background: rgba(212, 163, 89, 0.18);
+      border-color: var(--accent-gold);
+    }
+
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.1);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .upload-label:hover {
+      background: rgba(212, 163, 89, 0.2);
+    }
+
+    .dict-box {
+      background: #f5efe6;
+      border: 1px solid #d5c8b6;
+      padding: 16px 20px;
+      font-family: Georgia, serif;
+      box-shadow: 4px 4px 0px var(--accent-gold);
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      background: rgba(251, 247, 240, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 163, 89, 0.3);
+      color: #fff;
+      gap: 12px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: var(--accent-cranberry);
+      color: #fff;
+      border: 2px solid var(--accent-gold);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #b83233;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .fs-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(212, 163, 89, 0.5);
+      padding: 10px 14px;
+    }
+
+    .dots-indicator {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .dot.active {
+      background: var(--accent-gold);
+      width: 28px;
+      border-radius: 8px;
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 2px solid var(--ink-dark);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: "Comic Sans MS", cursive;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 3px 3px 0 var(--ink-dark);
+    }
+
+    @media (max-width: 768px) {
+      .slide-stage {
+        padding: 24px 18px;
+        min-height: 520px;
+      }
+      .grid-2, .grid-cards {
+        grid-template-columns: 1fr;
+      }
+      .title-cursive {
+        font-size: 2.3rem;
+      }
+      .controls-bar {
         flex-wrap: wrap;
         justify-content: center;
+      }
     }
-
-    button {
-        padding: 12px 24px;
-        border: none;
-        border-radius: 999px;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    #yes {
-        background-color: #ffd166;
-        color: #9d0208;
-    }
-
-    #no {
-        background-color: #343a40;
-        color: #fff;
-        position: absolute;
-    }
-    </style>
+  </style>
 </head>
+<body>
 
-<body class="body">
-    <main>
-        <h1 class="body__title">❤️ ¿Quieres ser mi tilina? ❤️</h1>
-        <img
-            src="https://th.bing.com/th/id/R.732e7ae39df98625cc5b5646aa8ab2fb?rik=HTBvo%2bOVMt2xCQ&riu=http%3a%2f%2fstatic.sticker.ly%2f
-sticker_pack%2f1OzmnaU2rNLhyhkZpvaJQg%2f5LAD7V%2f14%2fa5876573-48a0-48a6-ac00-136f3effdbdf.png&ehk=tP5P8RsNocOOQSJaRY7vsY2A2Z68g
-75jSpBQf1CLI%2b8%3d&risl=&pid=ImgRaw&r=0"
-            alt="Ilustración tierna de un personaje con corazón"
-            class="body__img" />
-        <section class="body__buttons" aria-label="Opciones de respuesta">
-            <button id="yes">❤️ Sí ❤️</button>
-            <button id="no" aria-label="No">😢 No 😢</button>
-        </section>
+  <div class="snow-container" id="snowContainer"></div>
+
+  <div class="presentation-wrapper">
+    <div class="fairy-lights" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <div class="mini-player-bar" id="miniPlayer">
+      <div class="mini-player-info">
+        <div class="eq-bars" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+        <span id="miniTrackTitle">🎵 Caja Musical Navideña • Toca Play</span>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button class="ctrl-circle" style="width:28px; height:28px; font-size:0.8rem;" onclick="togglePlay()" id="miniPlayBtn" title="Reproducir / Pausar">▶</button>
+        <button class="ctrl-circle" style="width:28px; height:28px; font-size:0.8rem;" onclick="nextTrack()" title="Siguiente canción">⏭</button>
+      </div>
+    </div>
+
+    <main class="slide-stage" id="slideStage">
+
+      <section class="slide active" data-slide="0">
+        <div class="washi-tape" style="top: -12px; left: 42%; transform: rotate(-2deg);"></div>
+        <div style="text-align: center; margin-bottom: 18px;">
+          <span class="badge-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            Edición Especial de Navidad • Para Pamecita
+          </span>
+          <h1 class="title-cursive" style="margin-top: 10px; font-size: 3.2rem;">De mí para túuuuu, en Navidad</h1>
+          <p style="color: var(--ink-muted); font-weight: 600;">Pamela Diaz Segundo • Alias el amor de mi vida &amp; mi otaku linda</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="polaroid" style="transform: rotate(-2deg);">
+            <div class="washi-tape washi-gold" style="top: -12px; left: 32%; width: 95px;"></div>
+            <svg viewBox="0 0 360 230" width="100%" style="border-radius: 4px; background: linear-gradient(180deg, #102520 0%, #1f4437 75%, #eef5f2 75%); display: block;">
+              <circle cx="305" cy="42" r="18" fill="#ffe89e"/>
+              <circle cx="298" cy="38" r="15" fill="#102520"/>
+              <circle cx="55" cy="35" r="2.5" fill="#fff"/>
+              <circle cx="110" cy="52" r="2" fill="#ffd166"/>
+              <circle cx="235" cy="28" r="2.5" fill="#fff"/>
+              <rect x="48" y="142" width="14" height="32" fill="#5c3a21"/>
+              <polygon points="55,68 22,145 88,145" fill="#195938"/>
+              <polygon points="55,50 30,112 80,112" fill="#237349"/>
+              <polygon points="55,36 38,80 72,80" fill="#2e8b57"/>
+              <circle cx="55" cy="32" r="5" fill="#ffd166"/>
+              <circle cx="44" cy="95" r="3.5" fill="#ef476f"/>
+              <circle cx="65" cy="115" r="3.5" fill="#ffd166"/>
+              <circle cx="40" cy="132" r="3.5" fill="#06d6a0"/>
+              <rect x="135" y="92" width="34" height="34" fill="#1b191c"/>
+              <rect x="139" y="105" width="9" height="5" fill="#d972ff"/>
+              <rect x="156" y="105" width="9" height="5" fill="#d972ff"/>
+              <rect x="142" y="126" width="20" height="44" fill="#1b191c"/>
+              <rect x="143" y="170" width="7" height="26" fill="#1b191c"/>
+              <rect x="154" y="170" width="7" height="26" fill="#1b191c"/>
+              <polygon points="133,92 171,92 152,68" fill="#b8292f"/>
+              <rect x="131" y="88" width="42" height="7" rx="3" fill="#fff"/>
+              <circle cx="152" cy="66" r="5" fill="#fff"/>
+              <rect x="195" y="96" width="32" height="32" fill="#1b191c"/>
+              <rect x="199" y="108" width="8" height="5" fill="#d972ff"/>
+              <rect x="215" y="108" width="8" height="5" fill="#d972ff"/>
+              <rect x="201" y="128" width="20" height="42" fill="#1b191c"/>
+              <rect x="202" y="170" width="7" height="26" fill="#1b191c"/>
+              <rect x="213" y="170" width="7" height="26" fill="#1b191c"/>
+              <polygon points="193,96 229,96 211,73" fill="#b8292f"/>
+              <rect x="191" y="92" width="40" height="7" rx="3" fill="#fff"/>
+              <circle cx="211" cy="71" r="5" fill="#fff"/>
+              <path d="M180 132 C175 126, 166 130, 180 142 C194 130, 185 126, 180 132 Z" fill="#ef476f"/>
+              <path d="M162 146 Q180 165 199 146" stroke="#b8292f" stroke-width="2.5" fill="none"/>
+              <rect x="275" y="152" width="32" height="26" fill="#9e2a2b"/>
+              <rect x="288" y="152" width="6" height="26" fill="#ffd166"/>
+              <rect x="275" y="162" width="32" height="6" fill="#ffd166"/>
+            </svg>
+            <div class="polaroid-caption">Tú y yo en nuestra partida navideña 🎄❤️</div>
+          </div>
+
+          <div class="torn-paper">
+            <div class="washi-tape washi-pine" style="top: -12px; right: 20px; transform: rotate(4deg);"></div>
+            <p class="handwriting">
+              Esta Navidad quise juntar todo lo que significas para mí en un solo lugar. Aunque cambien las fechas y pasen los años, sigues siendo <strong>mi persona favorita</strong> y el mejor regalo que me pudo tocar.<br><br>
+              Hiciste de mi vida un campo lleno de sandías (porque sabes que amo la sandía) y de luces que iluminan hasta mis días más grises.
+            </p>
+            <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+              <div class="cutout-word">
+                <span class="cutout-letter cl-1">T</span>
+                <span class="cutout-letter cl-2">E</span>
+                <span style="width: 6px;"></span>
+                <span class="cutout-letter cl-3">A</span>
+                <span class="cutout-letter cl-4">M</span>
+                <span class="cutout-letter cl-1">O</span>
+              </div>
+              <span class="sticker-badge">🐾 Mapache &amp; Gatitos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="1">
+        <span class="badge-pill">Capítulo 1 • Nuestra Historia</span>
+        <h2 class="title-cursive" style="margin: 8px 0 18px;">El día en que nos conocimos &amp; el hilo rojo</h2>
+
+        <div class="grid-2">
+          <div class="torn-paper" style="border-left-color: var(--bg-pine-light);">
+            <div class="washi-tape" style="top: -12px; left: 25px; transform: rotate(-3deg);"></div>
+            <p class="handwriting">
+              Puede que no recuerde la fecha exacta del calendario, pero sin duda fue <strong>el momento correcto</strong> para coincidir contigo. Siempre te agradeceré no haber pasado de largo.<br><br>
+              Como el hilo rojo que viaja por todas nuestras cartas, siento que nuestras almas estaban destinadas a encontrarse, jugar juntas y acompañarse en los días buenos y en los días donde soy un idiota con mis toneras.
+            </p>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #ccc; font-size: 0.92rem; color: var(--accent-cranberry); font-weight: 700;">
+              "Si algún día dudas de lo que significas para mí, vuelve a estas palabras: jamás te faltarán razones para sentirte amada."
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="dict-box">
+              <div style="font-size: 1.4rem; font-weight: 700; color: var(--bg-pine);">soulmate: <span style="font-size: 0.95rem; font-weight: 400; font-style: italic;">/ˈsōlˌmāt/ — n.</span></div>
+              <p style="font-size: 0.92rem; margin-top: 6px; line-height: 1.45;">
+                1. Persona con la que tienes una conexión profunda y natural.<br>
+                2. Un vínculo destinado donde dos almas se entienden más allá de las palabras (incluso entre memes, gatos y partidas de Minecraft).
+              </p>
+            </div>
+
+            <div class="kraft-card" style="text-align: center;">
+              <div style="font-family: 'Brush Script MT', Georgia, cursive; font-size: 1.7rem; font-weight: 700; color: var(--bg-pine);">
+                ☀️ Tú eres mi Sol y mi Luna 🌙
+              </div>
+              <p style="font-size: 0.95rem; margin-top: 6px;">
+                "Eres tan importante para mí como el sol lo es para la luna. De la forma más egoísta, te quiero para toda mi vida."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="2">
+        <span class="badge-pill">Capítulo 2 • Lo que amo de ti</span>
+        <h2 class="title-cursive" style="margin: 8px 0 6px;">Razones por las que te amo esta Navidad</h2>
+        <p style="color: var(--ink-muted); font-size: 0.95rem;">Aunque una esté antes que otra, todas hacen el conjunto para amarte tanto:</p>
+
+        <div class="grid-cards">
+          <div class="reason-note red-top">
+            <h3>1. Tus buenos días ☀️</h3>
+            <p class="handwriting" style="font-size: 1.05rem;">
+              Algo tan sencillo como un mensaje tuyo al despertar hace que todo brille. Saber que estás presente en mi vida es el mejor inicio de cualquier mañana fría.
+            </p>
+          </div>
+
+          <div class="reason-note pine-top">
+            <h3>2. Tus ojitos de mapache 🦝</h3>
+            <p class="handwriting" style="font-size: 1.05rem;">
+              Me enamoraron desde la primera vez que los miré. Tus ojos, tus pestañas, tu sonrisa y tu carita preciosa son literalmente mi flor de mil colores.
+            </p>
+          </div>
+
+          <div class="reason-note">
+            <h3>3. Tu piel y tu aroma a sandía 🍉</h3>
+            <p class="handwriting" style="font-size: 1.05rem;">
+              Estar cerquita de ti me cautiva por completo. Siempre digo que hueles al amor de mi vida y a mi fruta favorita. ¡Estás bien guapota, osea waos!
+            </p>
+          </div>
+
+          <div class="reason-note red-top">
+            <h3>4. Estás en todos los detalles 🎄</h3>
+            <p class="handwriting" style="font-size: 1.05rem;">
+              Desde un color menta, un árbol rosa, los gatitos, el agua de limón, Duki o el Edomex: todo lo bonito me recuerda a ti porque eres el color de mi vida.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="3">
+        <span class="badge-pill">Capítulo 3 • Soundtrack Interactivo</span>
+        <h2 class="title-cursive" style="margin: 8px 0 16px;">Las canciones que hablan de ti</h2>
+
+        <div class="grid-2">
+          <div class="spotify-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px;">
+              <span style="font-weight: 800; color: var(--accent-gold); font-size: 0.9rem;">🎄 PLAYLIST: SOBRE TI, PAMECITA</span>
+              <span style="font-size: 0.78rem; opacity: 0.8;" id="playerStatusBadge">Listo</span>
+            </div>
+
+            <div class="player-controls">
+              <button class="ctrl-circle" onclick="prevTrack()" title="Anterior">⏮</button>
+              <button class="ctrl-circle ctrl-play" onclick="togglePlay()" id="mainPlayBtn" title="Reproducir / Pausar">▶</button>
+              <button class="ctrl-circle" onclick="nextTrack()" title="Siguiente">⏭</button>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-bar" onclick="seekTrack(event)">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#94a3b8; margin-top:4px;">
+                <span id="currentTimeLabel">0:00</span>
+                <span id="nowPlayingLabel">Selecciona una canción</span>
+                <span id="durationLabel">0:24</span>
+              </div>
+            </div>
+
+            <div id="playlistContainer"></div>
+
+            <label class="upload-label">
+              📂 Cargar canción MP3 de tu dispositivo
+              <input type="file" accept="audio/*" multiple style="display:none;" onchange="handleFileUpload(event)">
+            </label>
+          </div>
+
+          <div class="torn-paper">
+            <div class="washi-tape washi-gold" style="top: -12px; right: 30px; transform: rotate(2deg);"></div>
+            <h3 style="font-family: 'Brush Script MT', Georgia, cursive; font-size: 1.9rem; color: var(--bg-pine); margin-bottom: 8px;">
+              Un recordatorio en cada melodía
+            </h3>
+            <p class="handwriting">
+              Estas canciones me ayudan a expresar todo lo que a veces no sé cómo decir con palabras. Haz clic en cualquiera de las pistas del reproductor para escuchar la melodía.<br><br>
+              Gracias por tener un corazoncito tan lindo y por ser ese lugar seguro al que siempre quiero volver.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="4">
+        <span class="badge-pill">Capítulo 4 • Nuestros Deseos</span>
+        <h2 class="title-cursive" style="margin: 8px 0 16px;">Nuestro futuro juntos, pilín</h2>
+
+        <div class="grid-2">
+          <div class="kraft-card">
+            <div class="washi-tape" style="top: -12px; left: 35%; transform: rotate(-2deg);"></div>
+            <h3 style="font-family: 'Brush Script MT', Georgia, cursive; font-size: 1.85rem; color: var(--accent-cranberry); margin-bottom: 10px;">
+              Mi lista de deseos bajo el árbol:
+            </h3>
+            <ul class="handwriting" style="list-style: none; display: flex; flex-direction: column; gap: 10px;">
+              <li>🎄 <strong>Seguir eligiéndote:</strong> No solo en los momentos bonitos, sino en todos los días ordinarios.</li>
+              <li>🧱 <strong>Construir nuestras vidas:</strong> De la mano el uno del otro, tal como construimos nuestro mundo en Minecraft.</li>
+              <li>🗺️ <strong>Conocer lugares juntos:</strong> Tener todas esas pláticas pendientes y crear recuerdos para contarle algún día a nuestros nenos.</li>
+              <li>💛 <strong>Hacer tu vida más fácil:</strong> Cuidarte, apoyarte y hacerte reír siempre, porque estás bien top mija.</li>
+            </ul>
+          </div>
+
+          <div class="polaroid" style="transform: rotate(2deg);">
+            <div style="background: var(--bg-pine); color: #fff; padding: 28px 20px; border-radius: 6px;">
+              <div style="font-size: 2.5rem; margin-bottom: 8px;">🎅🏻✨🧸</div>
+              <p style="font-family: 'Brush Script MT', Georgia, cursive; font-size: 1.75rem; color: var(--accent-gold); line-height: 1.25;">
+                "Si un día me dices que el mundo se acaba, sería tan feliz de besarte y haber compartido mi vida con la tuya."
+              </p>
+            </div>
+            <div class="polaroid-caption">Feliz Navidad, mi niña bonita ❤️</div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-    <script>
-    const botonSi = document.getElementById('yes');
-    const botonNo = document.getElementById('no');
+    <nav class="controls-bar" aria-label="Navegación de diapositivas">
+      <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">
+        ← Anterior
+      </button>
 
-    const somosNovios = () => {
-        alert('💕 Ahora somos novios 💕');
-        alert('❤️ Mándame mensaje UwU ❤️');
-        location.href = 'https://youtu.be/6q8jm0Lu7GU?si=1';
-    };
+      <div class="nav-group">
+        <div class="dots-indicator" id="dotsContainer"></div>
+        <span class="slide-counter" id="slideCounter">1 / 5</span>
+      </div>
 
-    const evitarQueDigaNo = () => {
-        const maxX = window.innerWidth - botonNo.offsetWidth;
-        const maxY = window.innerHeight - botonNo.offsetHeight;
-        const randomX = Math.max(0, Math.random() * maxX);
-        const randomY = Math.max(0, Math.random() * maxY);
+      <div class="nav-group">
+        <button class="nav-btn fs-btn" id="fsBtn" onclick="toggleFullscreen()" title="Pantalla completa">
+          ⛶
+        </button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+          Siguiente →
+        </button>
+      </div>
+    </nav>
+  </div>
 
-        botonNo.style.left = `${randomX}px`;
-        botonNo.style.top = `${randomY}px`;
-    };
+  <audio id="customAudioPlayer"></audio>
 
-    botonSi.addEventListener('click', somosNovios);
-    botonNo.addEventListener('mouseover', evitarQueDigaNo);
-    </script>
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const slideStage = document.getElementById('slideStage');
+    let currentSlide = 0;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = `dot ${idx === 0 ? 'active' : ''}`;
+      dot.setAttribute('aria-label', `Ir a la diapositiva ${idx + 1}`);
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateUI() {
+      slides.forEach((slide, idx) => slide.classList.toggle('active', idx === currentSlide));
+      dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentSlide));
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+    }
+
+    function changeSlide(direction) {
+      const nextIndex = currentSlide + direction;
+      if (nextIndex >= 0 && nextIndex < slides.length) {
+        currentSlide = nextIndex;
+        updateUI();
+      }
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateUI();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    let touchStartX = 0;
+    slideStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    slideStage.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 45) changeSlide(diff > 0 ? 1 : -1);
+    }, { passive: true });
+
+    const tracks = [
+      {
+        title: "Eres Tú — Carla Morrison",
+        quote: "Hoy desperté con ganas de besarte, tengo una sed de acariciarte...",
+        icon: "❄️",
+        color: "#ffd166",
+        type: "synth",
+        notes: [329.63, 392.00, 440.00, 493.88, 523.25, 493.88, 440.00, 392.00],
+        tempo: 520
+      },
+      {
+        title: "Scott and Zelda — BIBI",
+        quote: "The way you write, oh my god, your handwriting...",
+        icon: "🎁",
+        color: "#06d6a0",
+        type: "synth",
+        notes: [293.66, 349.23, 440.00, 523.25, 493.88, 440.00, 349.23, 329.63],
+        tempo: 460
+      },
+      {
+        title: "Noche de Paz (Caja Musical)",
+        quote: "Para acompañarte en esta Navidad, mi niña bonita...",
+        icon: "🎄",
+        color: "#ef476f",
+        type: "synth",
+        notes: [392.00, 440.00, 392.00, 329.63, 392.00, 440.00, 392.00, 329.63, 587.33, 587.33, 493.88, 523.25, 523.25, 392.00],
+        tempo: 580
+      }
+    ];
+
+    let currentTrackIdx = 0;
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthInterval = null;
+    let noteStep = 0;
+    let synthElapsed = 0;
+    const SYNTH_DURATION = 24;
+    const customAudio = document.getElementById('customAudioPlayer');
+
+    function renderPlaylist() {
+      const container = document.getElementById('playlistContainer');
+      container.innerHTML = '';
+      tracks.forEach((t, idx) => {
+        const row = document.createElement('div');
+        row.className = `song-row ${idx === currentTrackIdx ? 'active-track' : ''}`;
+        row.onclick = () => selectTrack(idx, true);
+        row.innerHTML = `
+          <div>
+            <div style="font-weight: 700; color: ${t.color}; font-size: 0.92rem;">${t.title}</div>
+            <div style="font-family: 'Brush Script MT', Georgia, cursive; font-size: 1.25rem; color: #eee;">"${t.quote}"</div>
+          </div>
+          <span style="font-size: 1.3rem;">${idx === currentTrackIdx && isPlaying ? '🔊' : t.icon}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function playChimeNote(freq) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.85);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.9);
+    }
+
+    function stopAllAudio() {
+      clearInterval(synthInterval);
+      customAudio.pause();
+      isPlaying = false;
+      updatePlayerUI();
+    }
+
+    function startPlayback() {
+      const track = tracks[currentTrackIdx];
+      stopAllAudio();
+      isPlaying = true;
+
+      if (track.type === 'file') {
+        customAudio.src = track.url;
+        customAudio.play();
+      } else {
+        synthElapsed = 0;
+        noteStep = 0;
+        playChimeNote(track.notes[0]);
+        synthInterval = setInterval(() => {
+          noteStep = (noteStep + 1) % track.notes.length;
+          playChimeNote(track.notes[noteStep]);
+          synthElapsed += track.tempo / 1000;
+          if (synthElapsed >= SYNTH_DURATION) synthElapsed = 0;
+          updateProgressBar(synthElapsed, SYNTH_DURATION);
+        }, track.tempo);
+      }
+      updatePlayerUI();
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        stopAllAudio();
+      } else {
+        startPlayback();
+      }
+    }
+
+    function selectTrack(idx, autoPlay = true) {
+      currentTrackIdx = idx;
+      if (autoPlay) startPlayback();
+      else {
+        stopAllAudio();
+        updatePlayerUI();
+      }
+    }
+
+    function nextTrack() {
+      selectTrack((currentTrackIdx + 1) % tracks.length, true);
+    }
+
+    function prevTrack() {
+      selectTrack((currentTrackIdx - 1 + tracks.length) % tracks.length, true);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateProgressBar(current, total) {
+      const pct = total > 0 ? Math.min(100, (current / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('currentTimeLabel').textContent = formatTime(current);
+      document.getElementById('durationLabel').textContent = formatTime(total);
+    }
+
+    function seekTrack(e) {
+      const track = tracks[currentTrackIdx];
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      if (track.type === 'file' && customAudio.duration) {
+        customAudio.currentTime = ratio * customAudio.duration;
+      } else {
+        synthElapsed = ratio * SYNTH_DURATION;
+        updateProgressBar(synthElapsed, SYNTH_DURATION);
+      }
+    }
+
+    customAudio.addEventListener('timeupdate', () => {
+      updateProgressBar(customAudio.currentTime, customAudio.duration || 0);
+    });
+
+    customAudio.addEventListener('ended', nextTrack);
+
+    function handleFileUpload(e) {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      files.forEach(file => {
+        tracks.unshift({
+          title: file.name.replace(/\.[^/.]+$/, ""),
+          quote: "Canción especial añadida para ti ❤️",
+          icon: "🎵",
+          color: "#ffd166",
+          type: "file",
+          url: URL.createObjectURL(file)
+        });
+      });
+      selectTrack(0, true);
+    }
+
+    function updatePlayerUI() {
+      const track = tracks[currentTrackIdx];
+      document.getElementById('mainPlayBtn').textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('miniPlayBtn').textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('miniTrackTitle').textContent = `${isPlaying ? 'Sonando:' : 'Pausado:'} ${track.title}`;
+      document.getElementById('nowPlayingLabel').textContent = track.title;
+      document.getElementById('playerStatusBadge').textContent = isPlaying ? 'Reproduciendo' : 'Pausado';
+      document.getElementById('miniPlayer').classList.toggle('playing', isPlaying);
+      renderPlaylist();
+    }
+
+    const snowContainer = document.getElementById('snowContainer');
+    const snowflakes = ['❄', '❅', '❆', '•'];
+    for (let i = 0; i < 35; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      flake.style.animationDelay = (Math.random() * 5) + 's';
+      snowContainer.appendChild(flake);
+    }
+
+    updateUI();
+    updatePlayerUI();
+  </script>
 </body>
-
 </html>
-
